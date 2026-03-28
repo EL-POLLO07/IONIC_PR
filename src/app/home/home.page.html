@@ -1,0 +1,30 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>
+      Lista de Personas
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <!-- FORMULARIO -->
+  <ion-item>
+    <ion-input placeholder="Nombre" [(ngModel)]="nombre"></ion-input>
+  </ion-item>
+
+  <ion-item>
+    <ion-input type="number" placeholder="Edad" [(ngModel)]="edad"></ion-input>
+  </ion-item>
+
+  <ion-button expand="full" (click)="guardar()">
+    Guardar
+  </ion-button>
+
+  <ion-list>
+    <ion-item *ngFor="let persona of personas">
+      {{ persona.nombre }} - {{ persona.edad }} años
+    </ion-item>
+  </ion-list>
+
+</ion-content>
