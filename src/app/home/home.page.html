@@ -1,30 +1,81 @@
-<ion-header>
+<ion-header [translucent]="true">
   <ion-toolbar>
-    <ion-title>
-      Lista de Personas
-    </ion-title>
+    <ion-title>📱 Contact Manager Pro</ion-title>
+    <ion-buttons slot="end">
+      <ion-button fill="clear" (click)="cargarPersonas()">
+        <ion-icon name="refresh"></ion-icon>
+      </ion-button>
+    </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
-<ion-content class="ion-padding">
+<ion-content [fullscreen]="true" class="ion-padding">
 
-  <!-- FORMULARIO -->
-  <ion-item>
-    <ion-input placeholder="Nombre" [(ngModel)]="nombre"></ion-input>
-  </ion-item>
+  <!-- FORMULARIO MEJORADO -->
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>{{ editingId ? 'Editar Contacto' : 'Nuevo Contacto' }}</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <form [formGroup]="personaForm">
+        <ion-item>
+          <ion-icon name="person" slot="start"></ion-icon>
+          <ion-input formControlName="nombre" placeholder="Nombre completo" type="text"></ion-input>
+        </ion-item>
+        <ion-item>
+          <ion-icon name="calendar" slot="start"></ion-icon>
+          <ion-input formControlName="edad" placeholder="Edad" type="number" min="0" max="120"></ion-input>
+        </ion-item>
+        <ion-item>
+          <ion-icon name="call" slot="start"></ion-icon>
+          <ion-input formControlName="telefono" placeholder="Teléfono (opcional)"></ion-input>
+        </ion-item>
+        <ion-button expand="block" (click)="guardar()" [disabled]="personaForm.invalid" color="primary" class="ion-margin-top">
+          {{ editingId ? 'Actualizar' : 'Agregar' }} Contacto
+        </ion-button>
+        <ion-button expand="block" (click)="resetForm()" fill="clear" color="medium" *ngIf="editingId">
+          Cancelar
+        </ion-button>
+      </form>
+    </ion-card-content>
+  </ion-card>
 
-  <ion-item>
-    <ion-input type="number" placeholder="Edad" [(ngModel)]="edad"></ion-input>
-  </ion-item>
+  <!-- LISTA DE CONTACTOS -->
+  <ion-card *ngIf="personas.length > 0">
+    <ion-card-header>
+      <ion-card-subtitle>Total: {{ personas.length }} contactos</ion-card-subtitle>
+      <ion-card-title>Lista de Contactos</ion-card-title>
+    </ion-card-header>
+    <ion-list>
+      <ion-item *ngFor="let persona of personas" lines="full">
+        <ion-avatar slot="start">
+          <ion-icon name="person-circle"></ion-icon>
+        </ion-avatar>
+        <ion-label>
+          <h2>{{ persona.nombre }}</h2>
+          <p>Edad: {{ persona.edad }} años</p>
+          <p *ngIf="persona.telefono">Tel: {{ persona.telefono }}</p>
+        </ion-label>
+        <ion-button fill="clear" slot="end" color="warning" (click)="editar(persona)">
+          <ion-icon name="create"></ion-icon>
+        </ion-button>
+        <ion-button fill="clear" slot="end" color="danger" (click)="eliminar(persona.id)">
+          <ion-icon name="trash"></ion-icon>
+        </ion-button>
+      </ion-item>
+    </ion-list>
+  </ion-card>
 
-  <ion-button expand="full" (click)="guardar()">
-    Guardar
-  </ion-button>
+  <ion-card *ngIf="personas.length === 0 && !loading">
+    <ion-card-content class="text-center">
+      <ion-icon name="people" size="large" color="medium"></ion-icon>
+      <p>No hay contactos. ¡Agrega el primero!</p>
+    </ion-card-content>
+  </ion-card>
 
-  <ion-list>
-    <ion-item *ngFor="let persona of personas">
-      {{ persona.nombre }} - {{ persona.edad }} años
-    </ion-item>
-  </ion-list>
+  <div *ngIf="loading" class="loading-center">
+    <ion-spinner></ion-spinner>
+    <p>Cargando...</p>
+  </div>
 
 </ion-content>

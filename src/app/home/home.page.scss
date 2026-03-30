@@ -1,27 +1,58 @@
-#container {
+ion-content {
+  --background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --ion-background-color: transparent;
+}
+
+ion-card {
+  box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+  border-radius: 16px;
+  margin: 16px;
+  backdrop-filter: blur(10px);
+  background: rgba(255,255,255,0.9);
+}
+
+ion-button {
+  --border-radius: 12px;
+  --box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+}
+
+ion-item {
+  --border-radius: 12px;
+  --background: rgba(255,255,255,0.8);
+  margin: 8px 0;
+}
+
+.text-center {
   text-align: center;
-
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 50%;
-  transform: translateY(-50%);
 }
 
-#container strong {
-  font-size: 20px;
-  line-height: 26px;
+.loading-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 200px;
 }
 
-#container p {
-  font-size: 16px;
-  line-height: 22px;
+ion-icon {
+  font-size: 24px;
+}
 
-  color: #8c8c8c;
-
+h2 {
+  font-weight: bold;
   margin: 0;
 }
 
-#container a {
-  text-decoration: none;
+p {
+  margin: 4px 0;
+  opacity: 0.8;
+}
+
+ion-toolbar {
+  --background: rgba(255,255,255,0.95);
+  --ion-color-primary: #667eea;
+}
+
+ion-title {
+  font-weight: 600;
 }

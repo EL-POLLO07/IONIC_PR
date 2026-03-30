@@ -1,0 +1,22 @@
+{
+  "personas": [
+    {
+      "id": 1,
+      "nombre": "Juan Pérez",
+      "edad": 28,
+      "telefono": "555-0101"
+    },
+    {
+      "id": 2,
+      "nombre": "María García",
+      "edad": 34,
+      "telefono": "555-0102"
+    },
+    {
+      "id": 3,
+      "nombre": "Carlos López",
+      "edad": 42,
+      "telefono": "555-0103"
+    }
+  ]
+}
